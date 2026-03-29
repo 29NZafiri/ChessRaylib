@@ -35,7 +35,7 @@ void drawBack(struct IntVector2 size) {
     DrawRectangle(0, 0, size.x, size.y, (Color){50, 50, 50, 255});
 }
 
-_Bool squareIsSelected(int i, int j, struct IntVector2 selectedSquare) {
+int squareIsSelected(int i, int j, struct IntVector2 selectedSquare) {
     return i == selectedSquare.x && j == selectedSquare.y;
 }
 
