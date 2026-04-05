@@ -1,6 +1,8 @@
 #include "raylib.h"
 #include "../include/Grid.h"
 
+void setNotMoved(short board[8][8]);
+
 void initializeBoard(short board[8][8]) {
     for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) board[i][j] = 0;
     board[0][0] = ROOK + PBLACK;
@@ -22,6 +24,7 @@ void initializeBoard(short board[8][8]) {
     board[6][7] = KNIGHT + PWHITE;
     board[7][7] = ROOK + PWHITE;
     for (int i = 0; i < 8; i++) board[i][6] = PAWN + PWHITE;
+    setNotMoved(board);
 }
 
 // void initializeBoard(short board[8][8]) { //for testing
@@ -29,13 +32,18 @@ void initializeBoard(short board[8][8]) {
 //     board[3][1] = ROOK + PBLACK;
 //     board[3][6] = KNIGHT + PWHITE;
 //     board[3][4] = KING + PWHITE;
+//     setNotMoved(board);
 // }
+
+void setNotMoved(short board[8][8]) { //For when people change default configurations of pieces
+    for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) if (board[i][j] & PIECE) board[i][j] |= HASNOTMOVED;
+}
 
 void drawBack(struct IntVector2 size) {
     DrawRectangle(0, 0, size.x, size.y, (Color){50, 50, 50, 255});
 }
 
-int squareIsSelected(int i, int j, struct IntVector2 selectedSquare) {
+int squareIsSelected(int i, int j, struct IntVector2 selectedSquare) { //Could also return _Bool
     return i == selectedSquare.x && j == selectedSquare.y;
 }
 
@@ -116,7 +124,7 @@ void drawPieces(int squareSize, short board[8][8]) {
     for (int i = 0; i < 8; i++) for (int j = 0; j < 8; j++) {
         Color color = {240, 240, 240, 255};
         if (board[i][j] & PBLACK) color = BLACK;
-        switch (board[i][j] & 7) {
+        switch (board[i][j] & PIECE) {
             case PAWN: drawPawn(i, j, squareSize, color); break;
             case KNIGHT: drawKnight(i, j, squareSize, color); break;
             case BISHOP: drawBishop(i, j, squareSize, color); break;
