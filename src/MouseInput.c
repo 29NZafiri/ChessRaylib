@@ -28,6 +28,11 @@ void checkForMouse(int squareSize, short board[8][8], unsigned* counter, struct 
     if (!(mousePos.x >= squareStartX && mousePos.x <= squareStartX + squareSize &&
         mousePos.y >= squareStartY && mousePos.y <= squareStartY + squareSize)) return;
 
+    if ((board[xIndex][yIndex] & PIECE) == KING) {
+        initializeBoard(board);
+        return;
+    }
+
     if (board[xIndex][yIndex] & TILESELECTED) {
         int pieceX = 8;
         int pieceY = 8;
@@ -36,9 +41,7 @@ void checkForMouse(int squareSize, short board[8][8], unsigned* counter, struct 
                 pieceX = i;
                 pieceY = j;
             }
-
         if (pieceX > 7 || pieceY > 7) return;
-
         board[xIndex][yIndex] = board[pieceX][pieceY];
         board[pieceX][pieceY] = 0;
 
